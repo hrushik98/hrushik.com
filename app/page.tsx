@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { ProfileHeader } from "@/components/site/profile-header"
 import { Intro } from "@/components/site/intro"
 import { About } from "@/components/site/about"
@@ -20,7 +21,10 @@ export default function Home() {
       <Writing />
 
       <footer className="mt-16 border-t border-neutral-100 pt-6 text-[13px] text-neutral-400">
-        © 2026 p. phani hrushik reddy · built with next.js
+        © 2026 p. phani hrushik reddy · built with next.js ·{" "}
+        <Link href="/keep-going" className="transition-colors hover:text-neutral-700">
+          keep going
+        </Link>
       </footer>
     </main>
   )

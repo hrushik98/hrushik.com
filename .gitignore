@@ -42,3 +42,10 @@ next-env.d.ts
 
 # local source asset (copied into public/)
 /profile_pic.jpeg
+
+# hope-core source images and generated derivatives are uploaded to R2
+/hopecore/
+/hopecore-optimized/
+
+# wrangler local state
+**/.wrangler/

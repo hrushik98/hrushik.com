@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "hopecore:build": "node scripts/build-hopecore.mjs",
+    "hopecore:upload": "bash scripts/upload-hopecore.sh",
+    "cloudflare:deploy": "npx --yes wrangler deploy --config cloudflare/hopecore/wrangler.jsonc"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
@@ -75,6 +78,7 @@
     "eslint": "^9.39.4",
     "eslint-config-next": "^16.2.10",
     "postcss": "^8.5",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.1.9",
     "tw-animate-css": "1.3.3",
     "typescript": "^5"
