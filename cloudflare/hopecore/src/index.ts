@@ -68,11 +68,12 @@ const worker = {
       const headers = new Headers(CORS_HEADERS)
       object.writeHttpMetadata(headers)
       headers.set("etag", object.httpEtag)
+      headers.set("content-length", String(object.size))
       headers.set("cache-control", "public, max-age=31536000, immutable")
       headers.set("x-content-type-options", "nosniff")
 
       const response = new Response(object.body, { headers })
-      ctx.waitUntil(cache.put(cacheKey, response.clone()))
+      ctx.waitUntil(cache.put(cacheKey, response.clone()).catch(() => {}))
       return response
     }
 
