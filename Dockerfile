@@ -13,13 +13,12 @@ RUN npm run build
 
 FROM node:22-slim AS run
 WORKDIR /app
-ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=8080
-# Keep full node_modules: next.config.ts needs TypeScript at runtime.
-COPY --from=build /app/package.json /app/next.config.ts ./
-COPY --from=build /app/node_modules ./node_modules
-COPY --from=build --chown=node:node /app/.next ./.next
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=8080 HOSTNAME=0.0.0.0
+# Standalone output carries its own traced node_modules and server.js.
+COPY --from=build --chown=node:node /app/.next/standalone ./
+COPY --from=build --chown=node:node /app/.next/static ./.next/static
 COPY --from=build /app/public ./public
 COPY --from=build /app/content ./content
 USER node
 EXPOSE 8080
-CMD ["sh", "-c", "exec node_modules/.bin/next start -p ${PORT}"]
+CMD ["node", "server.js"]
