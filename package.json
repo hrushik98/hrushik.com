@@ -12,7 +12,6 @@
     "cloudflare:deploy": "npx --yes wrangler deploy --config cloudflare/hopecore/wrangler.jsonc"
   },
   "dependencies": {
-    "@vercel/analytics": "1.3.1",
     "clsx": "^2.1.1",
     "embla-carousel-react": "8.5.1",
     "fast-xml-parser": "^5.11.1",
