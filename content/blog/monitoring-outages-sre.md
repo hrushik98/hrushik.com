@@ -196,13 +196,13 @@ sequenceDiagram
     participant C as Collector
     participant A as Alerting
     participant E as On-call
-    P->>C: synthetic check fails 3x over 90s
-    C->>A: error-rate SLI past burn-rate threshold
+    P->>C: check fails 3x in 90s
+    C->>A: SLI burn rate too high
     A->>E: page, severity 1
     E->>A: acknowledge
-    E->>E: open runbook, roll back deploy
+    E->>E: runbook, roll back
     C->>A: SLI recovers
-    A-->>E: auto-resolve, recovery confirmed
+    A-->>E: auto-resolve
 ```
 
 Checklist:

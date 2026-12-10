@@ -25,9 +25,14 @@ function loadMermaid() {
           primaryTextColor: "#262626",
           secondaryColor: "#fafafa",
           tertiaryColor: "#ffffff",
+          noteBkgColor: "#ffffff",
+          noteBorderColor: "#d4d4d4",
+          noteTextColor: "#525252",
         },
         flowchart: { htmlLabels: true, useMaxWidth: true, curve: "basis" },
-        sequence: { useMaxWidth: true, mirrorActors: false },
+        // Compact actors and gaps: the content column is ~530px, and mermaid's
+        // defaults (150px actors, 50px gaps) squeeze 4-participant diagrams to ~6px text.
+        sequence: { useMaxWidth: true, mirrorActors: false, width: 110, actorMargin: 30, diagramMarginX: 10 },
       })
       return mermaid
     })
