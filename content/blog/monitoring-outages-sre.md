@@ -134,22 +134,22 @@ The monitoring architecture, drawn as failure domains:
 
 ```mermaid
 flowchart TD
-    subgraph prod["Production - one failure domain"]
+    subgraph prod["Production domain"]
         LB["Load balancer"] --> GW["API gateway"]
         GW --> SVC["Services A, B, C"]
         SVC --> DB[("Primary database")]
     end
 
-    subgraph obs["Observability plane - separate failure domain"]
-        COL["Metrics collector"] --> TSDB[("Time-series DB")]
+    subgraph obs["Observability domain"]
+        COL["Collector"] --> TSDB[("Time-series DB")]
         TSDB --> DASH["Dashboards"]
-        TSDB --> ALERT["Alerting engine"]
+        TSDB --> ALERT["Alerting"]
     end
 
-    PROBE["Synthetic probes, multi-region"] -->|"synthetic traffic"| LB
+    PROBE["Multi-region probes"] -->|"synthetic traffic"| LB
     PROBE -->|"probe results"| COL
     SVC -->|"scrape metrics"| COL
-    ALERT -->|"page"| ONCALL["On-call engineer"]
+    ALERT -->|"page"| ONCALL["On-call"]
 ```
 
 The important part of that diagram is the box boundary.
@@ -197,8 +197,8 @@ sequenceDiagram
     participant A as Alerting
     participant E as On-call
     P->>C: check fails 3x in 90s
-    C->>A: SLI burn rate too high
-    A->>E: page, severity 1
+    C->>A: burn rate high
+    A->>E: page, sev 1
     E->>A: acknowledge
     E->>E: runbook, roll back
     C->>A: SLI recovers

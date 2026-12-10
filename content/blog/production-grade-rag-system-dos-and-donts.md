@@ -136,16 +136,16 @@ sequenceDiagram
     participant O as Orchestrator
     participant R as Retriever
     participant L as LLM
-    U->>O: question + identity
+    U->>O: question, identity
     O->>O: rewrite and expand
     O->>R: hybrid search, ACL filtered
-    R->>R: rerank 50 candidates to 8
-    R-->>O: ranked passages + scores
+    R->>R: rerank 50 to 8
+    R-->>O: top passages + scores
     Note over O: below relevance floor, abstain
-    O->>L: prompt + compact context + IDs
-    L-->>O: answer citing passage IDs
+    O->>L: prompt + context + IDs
+    L-->>O: answer citing IDs
     O->>O: verify citations resolve
-    O-->>U: grounded answer + sources
+    O-->>U: answer + sources
 ```
 
 Do:

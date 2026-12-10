@@ -383,15 +383,15 @@ Architecture: the reference spine, with a three-way intent router.
 flowchart TB
     C["Customer app"] --> GW["Gateway<br/>auth, rate limit"]
     GW --> R{"Intent router"}
-    R -->|"~70% policy questions"| PR["Policy RAG"]
+    R -->|"~70% policy"| PR["Policy RAG"]
     PR --> SM["Small LLM"]
-    SM --> OG["Output guardrails<br/>PII, no unlicensed advice"]
-    R -->|"~25% account actions"| AG["Agent loop<br/>max 6 steps"]
-    AG --> RD["Read tools<br/>balance, status - safe"]
-    AG --> WR["Write tools<br/>transfer - human approval"]
+    SM --> OG["Output guardrails<br/>PII, advice rules"]
+    R -->|"~25% actions"| AG["Agent loop<br/>max 6 steps"]
+    AG --> RD["Read tools<br/>safe"]
+    AG --> WR["Write tools<br/>need approval"]
     RD --> OG
     WR --> OG
-    R -->|"~5% sensitive / flagged"| HA["Human agent"]
+    R -->|"~5% sensitive"| HA["Human agent"]
     OG --> REPLY["Reply with citations"]
     HA --> REPLY
 ```

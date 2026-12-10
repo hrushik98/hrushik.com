@@ -110,13 +110,13 @@ sequenceDiagram
     participant S as Server
     C->>S: GET /updates?since=cursor
     activate S
-    Note right of S: hold the request open<br/>until an event arrives or ~30s passes
+    Note right of S: hold open until an<br/>event or ~30s timeout
     S-->>C: 200 OK + payload
     deactivate S
     C->>S: GET /updates?since=newCursor
     activate S
     Note right of S: still nothing...
-    S-->>C: 200 OK + payload (or 204 at the timeout)
+    S-->>C: 200 + payload, or 204
     deactivate S
 ```
 
