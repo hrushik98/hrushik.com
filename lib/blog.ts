@@ -21,6 +21,16 @@ const CONTENT_DIR = join(process.cwd(), "content", "blog")
 // Newest first.
 const posts: BlogMeta[] = [
   {
+    slug: "how-llm-tokenization-works",
+    title: "How LLM tokenization actually works",
+    summary:
+      "A language model never sees your text, only integers chosen by a tokenizer. This walks through why tokens are not words, how byte pair encoding learns its vocabulary and encodes new strings, how WordPiece, Unigram, and SentencePiece differ, and how token counts drive cost, context limits, and latency. It covers the multilingual token tax, failure modes like counting letters and digit arithmetic, and a practical checklist for budgeting tokens in production.",
+    date: "2026-12-11",
+    displayDate: "Dec 11, 2026",
+    tags: ["LLM", "AI Engineering", "Tokenization", "NLP"],
+    accent: "yellow",
+  },
+  {
     slug: "realtime-web-communication",
     title: "Real-time on the web: WebSockets, polling, and SSE",
     summary:
