@@ -21,6 +21,16 @@ const CONTENT_DIR = join(process.cwd(), "content", "blog")
 // Newest first.
 const posts: BlogMeta[] = [
   {
+    slug: "consistent-hashing",
+    title: "Consistent hashing, explained with pictures",
+    summary:
+      "Why hash(key) mod N falls apart the moment you add or lose a server, and how consistent hashing limits the damage to about 1/N of keys. Covers the hash ring, virtual nodes for balance and weighting, replica placement, rendezvous hashing, fixed hash slots, jump hash and bounded loads, with diagrams, a worked rebalancing example, the failure modes it does not solve, and a guide for picking a scheme.",
+    date: "2026-12-12",
+    displayDate: "Dec 12, 2026",
+    tags: ["System Design", "Distributed Systems", "Scaling", "Caching"],
+    accent: "pink",
+  },
+  {
     slug: "how-llm-tokenization-works",
     title: "How LLM tokenization actually works",
     summary:
