@@ -21,6 +21,16 @@ const CONTENT_DIR = join(process.cwd(), "content", "blog")
 // Newest first.
 const posts: BlogMeta[] = [
   {
+    slug: "attention-and-transformers-for-engineers",
+    title: "Attention and transformers, explained for engineers",
+    summary:
+      "An intuition-first walk through the transformer: queries, keys, and values as a soft dictionary lookup, the causal mask, multi-head and grouped-query attention, how position gets injected with absolute embeddings and RoPE, and the residual block that stacks into a decoder-only model. Includes back-of-the-envelope math for parameters, compute per token, and KV cache memory, plus why the architecture scaled and where it strains.",
+    date: "2026-12-13",
+    displayDate: "Dec 13, 2026",
+    tags: ["LLM", "AI Engineering", "Transformers", "Deep Learning"],
+    accent: "green",
+  },
+  {
     slug: "consistent-hashing",
     title: "Consistent hashing, explained with pictures",
     summary:
