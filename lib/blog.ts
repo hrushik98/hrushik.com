@@ -21,6 +21,16 @@ const CONTENT_DIR = join(process.cwd(), "content", "blog")
 // Newest first.
 const posts: BlogMeta[] = [
   {
+    slug: "rate-limiting-algorithms",
+    title: "Rate limiting algorithms: token bucket to sliding window",
+    summary:
+      "How the five classic rate limiting algorithms remember usage, and what that choice costs in accuracy, memory, and burstiness: fixed window, sliding log, sliding window counter, token bucket, and leaky bucket with GCRA. Then the distributed version with an atomic Redis Lua script, fail-open versus fail-closed, cheaper approximations, the 429 and RateLimit headers to return, and a decision guide for rolling limits out safely.",
+    date: "2026-12-14",
+    displayDate: "Dec 14, 2026",
+    tags: ["System Design", "Rate Limiting", "APIs", "Redis", "Scaling"],
+    accent: "purple",
+  },
+  {
     slug: "attention-and-transformers-for-engineers",
     title: "Attention and transformers, explained for engineers",
     summary:
