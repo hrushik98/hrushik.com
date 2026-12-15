@@ -21,6 +21,16 @@ const CONTENT_DIR = join(process.cwd(), "content", "blog")
 // Newest first.
 const posts: BlogMeta[] = [
   {
+    slug: "kv-cache-llm-inference",
+    title: "The KV cache: why LLM inference is memory-bound",
+    summary:
+      "Why LLM generation is limited by memory, not math. This explains prefill versus decode, what the KV cache actually stores per layer, head, and token, and the formula for its size, with worked numbers for 7B-class and 70B-class shapes. It shows how batch size and context length compete for the same GPU memory, how MQA and GQA shrink the cache at the source, and which serving levers help: paged allocation, prefix caching, 8-bit caches, and bounded windows.",
+    date: "2026-12-15",
+    displayDate: "Dec 15, 2026",
+    tags: ["LLM", "AI Engineering", "Inference", "GPU", "Scaling"],
+    accent: "orange",
+  },
+  {
     slug: "rate-limiting-algorithms",
     title: "Rate limiting algorithms: token bucket to sliding window",
     summary:
