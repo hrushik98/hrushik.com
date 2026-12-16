@@ -21,6 +21,16 @@ const CONTENT_DIR = join(process.cwd(), "content", "blog")
 // Newest first.
 const posts: BlogMeta[] = [
   {
+    slug: "caching-strategies-and-invalidation",
+    title: "Caching strategies and the invalidation problem",
+    summary:
+      "A practical guide to application caching: cache-aside, read-through, refresh-ahead, write-through, write-back, and write-around, with when each fits. Then the hard part: TTLs as a safety net, why writers should delete instead of update, the reader-writer race and how leases and versions close it, change-stream invalidation, stampedes and request coalescing, avalanches, penetration, staleness budgets, and a decision guide.",
+    date: "2026-12-16",
+    displayDate: "Dec 16, 2026",
+    tags: ["System Design", "Caching", "Redis", "Scaling", "Databases"],
+    accent: "blue",
+  },
+  {
     slug: "kv-cache-llm-inference",
     title: "The KV cache: why LLM inference is memory-bound",
     summary:
