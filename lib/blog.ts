@@ -21,6 +21,16 @@ const CONTENT_DIR = join(process.cwd(), "content", "blog")
 // Newest first.
 const posts: BlogMeta[] = [
   {
+    slug: "llm-serving-continuous-batching-pagedattention",
+    title: "LLM serving: continuous batching and PagedAttention",
+    summary:
+      "How modern inference engines keep GPUs busy and memory dense. Covers TTFT, TPOT, throughput, and goodput, why static and dynamic batching waste slots, how continuous batching re-forms the batch every decode step, and how PagedAttention stores the KV cache in blocks with per-sequence tables, prefix sharing, and copy-on-write. Then the scheduler itself: token budgets, chunked prefill, disaggregated prefill and decode, preemption, and the knobs to tune.",
+    date: "2026-12-17",
+    displayDate: "Dec 17, 2026",
+    tags: ["LLM", "AI Engineering", "Inference", "GPU", "Scaling"],
+    accent: "yellow",
+  },
+  {
     slug: "caching-strategies-and-invalidation",
     title: "Caching strategies and the invalidation problem",
     summary:
