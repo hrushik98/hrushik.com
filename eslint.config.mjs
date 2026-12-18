@@ -5,7 +5,7 @@ import typescript from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...coreWebVitals,
   ...typescript,
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
+  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", "public/aws/**"]),
 ]);
 
 export default eslintConfig;
