@@ -21,6 +21,16 @@ const CONTENT_DIR = join(process.cwd(), "content", "blog")
 // Newest first.
 const posts: BlogMeta[] = [
   {
+    slug: "b-trees-vs-lsm-trees",
+    title: "B-trees vs LSM trees: how databases store data",
+    summary:
+      "The two storage engine designs under almost every database. Covers page-based B-trees with fan-out math, the buffer pool and write-ahead log, and page splits, then LSM trees with memtables, immutable SSTables, Bloom filters, tombstones, and leveled versus size-tiered compaction. Compares read, write, and space amplification, lists which well-known engines use which design, and ends with a workload-driven guide for choosing.",
+    date: "2026-12-18",
+    displayDate: "Dec 18, 2026",
+    tags: ["Databases", "System Design", "Storage Engines", "Scaling"],
+    accent: "pink",
+  },
+  {
     slug: "llm-serving-continuous-batching-pagedattention",
     title: "LLM serving: continuous batching and PagedAttention",
     summary:
