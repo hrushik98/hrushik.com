@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next"
+import { connection } from "next/server"
 import { isUnlocked, notesConfigured } from "@/lib/notes/auth"
 import { getNotesStore } from "@/lib/notes/store"
 import { NOTE_ID_RE } from "@/lib/notes/text"
@@ -17,6 +18,9 @@ export const viewport: Viewport = {
 }
 
 export default async function NotesPage({ searchParams }: PageProps<"/notes">) {
+  // Render per request: the password and bucket only exist at runtime, so a
+  // build-time prerender would bake in "not set up".
+  await connection()
   if (!notesConfigured()) {
     return (
       <main className="flex min-h-dvh items-center justify-center px-6 text-[14px] text-neutral-500">
