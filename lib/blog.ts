@@ -21,6 +21,16 @@ const CONTENT_DIR = join(process.cwd(), "content", "blog")
 // Newest first.
 const posts: BlogMeta[] = [
   {
+    slug: "speculative-decoding",
+    title: "Speculative decoding: getting more tokens per forward pass",
+    summary:
+      "How speculative decoding turns idle GPU compute into fewer sequential steps: a cheap drafter guesses several tokens and the target model verifies them all in one pass. Covers the draft and verify loop, the acceptance rule and a short proof that the output distribution is unchanged, expected speedup math from acceptance rate, draft models versus self-speculation versus prompt lookup, tree verification, and when it stops helping.",
+    date: "2026-12-19",
+    displayDate: "Dec 19, 2026",
+    tags: ["LLM", "AI Engineering", "Inference", "Performance"],
+    accent: "green",
+  },
+  {
     slug: "b-trees-vs-lsm-trees",
     title: "B-trees vs LSM trees: how databases store data",
     summary:
