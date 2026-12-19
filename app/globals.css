@@ -53,3 +53,9 @@
     scroll-behavior: auto;
   }
 }
+
+/* Notes editor: full-width panes (so the scrollbar sits at the edge) with the
+   text kept in a centred column of at most 720px. */
+.notes-pad {
+  padding-inline: max(1.25rem, calc((100% - 720px) / 2));
+}

@@ -12,6 +12,7 @@
     "cloudflare:deploy": "npx --yes wrangler deploy --config cloudflare/hopecore/wrangler.jsonc"
   },
   "dependencies": {
+    "@google-cloud/storage": "^9.1.0",
     "clsx": "^2.1.1",
     "embla-carousel-react": "8.5.1",
     "fast-xml-parser": "^5.11.1",
@@ -24,6 +25,7 @@
     "react-markdown": "^9.1.0",
     "react-pdf": "10.5.0",
     "remark-gfm": "^4.0.1",
+    "server-only": "^0.0.1",
     "tailwind-merge": "^3.3.1"
   },
   "devDependencies": {

@@ -1,6 +1,13 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 
+// Pin the project root: a stray lockfile in a parent folder (e.g. ~) would
+// otherwise make Next guess that folder, and nest the standalone output in it.
+const root = path.resolve(__dirname);
+
 const nextConfig: NextConfig = {
+  turbopack: { root },
+  outputFileTracingRoot: root,
   // Emit .next/standalone: a minimal server.js plus only the node_modules files
   // the server actually traces, so the production image stays small.
   output: "standalone",
@@ -30,6 +37,15 @@ const nextConfig: NextConfig = {
       {
         // Personal study notes: reachable by link, kept out of search results.
         source: "/aws/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        // Private notes app and its API: never indexed.
+        source: "/notes",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/api/notes/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {

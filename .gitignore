@@ -49,3 +49,6 @@ next-env.d.ts
 
 # wrangler local state
 **/.wrangler/
+
+# local notes data (dev fallback when NOTES_BUCKET is unset)
+/.notes-data/
