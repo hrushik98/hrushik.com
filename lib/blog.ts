@@ -21,6 +21,16 @@ const CONTENT_DIR = join(process.cwd(), "content", "blog")
 // Newest first.
 const posts: BlogMeta[] = [
   {
+    slug: "database-replication-explained",
+    title: "Database replication: leader, multi-leader, leaderless",
+    summary:
+      "A practical guide to the three replication models and the timing choices underneath them. Covers statement, physical, and logical replication, synchronous versus asynchronous and quorum commit, the stale-read anomalies replication lag causes and how to fix each one, failover with fencing and split brain, multi-leader conflict resolution, leaderless quorums with read repair and hinted handoff, and a comparison table for choosing a model.",
+    date: "2026-12-20",
+    displayDate: "Dec 20, 2026",
+    tags: ["Databases", "System Design", "Replication", "Distributed Systems", "Scaling"],
+    accent: "purple",
+  },
+  {
     slug: "speculative-decoding",
     title: "Speculative decoding: getting more tokens per forward pass",
     summary:
