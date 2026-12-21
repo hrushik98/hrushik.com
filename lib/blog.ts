@@ -21,6 +21,16 @@ const CONTENT_DIR = join(process.cwd(), "content", "blog")
 // Newest first.
 const posts: BlogMeta[] = [
   {
+    slug: "llm-quantization-explained",
+    title: "Quantization explained: int8, int4, and what you lose",
+    summary:
+      "Quantization stores model weights in fewer bits, and the trade is precision for memory, bandwidth, and cost. This covers why decode is bandwidth-bound, how scales and group sizes work, weights vs activations vs KV cache, post-training quantization vs QAT, how GPTQ-style, AWQ-style, GGUF-style, and fp8 approaches differ, where quality quietly degrades, and a decision guide for picking a level.",
+    date: "2026-12-21",
+    displayDate: "Dec 21, 2026",
+    tags: ["AI Engineering", "LLM", "Quantization", "Inference"],
+    accent: "orange",
+  },
+  {
     slug: "database-replication-explained",
     title: "Database replication: leader, multi-leader, leaderless",
     summary:
