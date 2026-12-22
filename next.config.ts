@@ -18,6 +18,15 @@ const nextConfig: NextConfig = {
   skipTrailingSlashRedirect: true,
   async redirects() {
     return [
+      // VS Code in the browser: code-server on the Mac mini (127.0.0.1:7079),
+      // published with Tailscale Funnel. A redirect, not a rewrite, so its
+      // WebSockets go straight to the Mac instead of through Cloud Run.
+      // Temporary, because the Funnel hostname can change.
+      {
+        source: "/code/:path*",
+        destination: "https://hrushiks-mac-mini.tailac1b9f.ts.net/:path*",
+        permanent: false,
+      },
       // Next compiles every source with an optional trailing slash, so a plain
       // "/aws" would also match "/aws/" and loop; the lookahead stops that.
       { source: "/:p(aws(?!/))", destination: "/aws/", permanent: true },
