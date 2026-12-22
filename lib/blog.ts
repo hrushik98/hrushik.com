@@ -21,6 +21,16 @@ const CONTENT_DIR = join(process.cwd(), "content", "blog")
 // Newest first.
 const posts: BlogMeta[] = [
   {
+    slug: "sharding-and-partitioning",
+    title: "Sharding and partitioning strategies",
+    summary:
+      "Sharding splits one dataset across many machines, and it makes queries, transactions, and growth harder in exchange for headroom. This compares range, hash, and directory partitioning, shows why fixed logical partitions make resharding sane, and covers hot keys and salting, online data moves, scatter-gather queries, local vs global indexes, cross-shard transactions, and the cheaper options to try before you shard.",
+    date: "2026-12-22",
+    displayDate: "Dec 22, 2026",
+    tags: ["System Design", "Scaling", "Databases", "Sharding"],
+    accent: "blue",
+  },
+  {
     slug: "llm-quantization-explained",
     title: "Quantization explained: int8, int4, and what you lose",
     summary:
