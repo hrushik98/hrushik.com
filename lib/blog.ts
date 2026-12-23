@@ -21,6 +21,16 @@ const CONTENT_DIR = join(process.cwd(), "content", "blog")
 // Newest first.
 const posts: BlogMeta[] = [
   {
+    slug: "embeddings-and-vector-similarity",
+    title: "Embeddings and vector similarity for builders",
+    summary:
+      "An embedding is a vector arranged so that similar meaning sits close together, and similarity search is geometry on those vectors. This explains how embedding models are trained, why cosine, dot product, and L2 rank identically on normalized vectors, why scores are not probabilities, what dimensions cost in memory, how to pick a model with your own eval set, and the mistakes that silently break retrieval.",
+    date: "2026-12-23",
+    displayDate: "Dec 23, 2026",
+    tags: ["AI Engineering", "Embeddings", "RAG", "Retrieval", "Vector Search"],
+    accent: "yellow",
+  },
+  {
     slug: "sharding-and-partitioning",
     title: "Sharding and partitioning strategies",
     summary:
