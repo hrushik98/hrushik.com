@@ -21,6 +21,16 @@ const CONTENT_DIR = join(process.cwd(), "content", "blog")
 // Newest first.
 const posts: BlogMeta[] = [
   {
+    slug: "cap-and-pacelc-in-practice",
+    title: "CAP and PACELC in practice",
+    summary:
+      "CAP says one narrow thing: during a network partition, a replica that keeps answering must choose between stale data and refusing. This walks the precise definitions, why partitions are not optional and CA is not a real choice, how PACELC adds the everyday latency vs consistency trade-off, how quorums act as the dial, how common database architectures map, and how to choose guarantees per operation.",
+    date: "2026-12-24",
+    displayDate: "Dec 24, 2026",
+    tags: ["System Design", "Distributed Systems", "Databases", "Consistency"],
+    accent: "pink",
+  },
+  {
     slug: "embeddings-and-vector-similarity",
     title: "Embeddings and vector similarity for builders",
     summary:
