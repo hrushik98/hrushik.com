@@ -21,6 +21,16 @@ const CONTENT_DIR = join(process.cwd(), "content", "blog")
 // Newest first.
 const posts: BlogMeta[] = [
   {
+    slug: "vector-index-internals-hnsw-ivf-pq",
+    title: "Inside vector indexes: HNSW, IVF, and product quantization",
+    summary:
+      "Exact nearest neighbor search compares every vector and stops scaling at millions of vectors, so ANN indexes trade a little recall for far less work. This walks how HNSW graphs are built and searched, how IVF clusters and probes, how product quantization compresses vectors into bytes, the recall vs latency vs memory knobs for each, why filtering quietly kills recall, and how to tune against a ground truth.",
+    date: "2026-12-25",
+    displayDate: "Dec 25, 2026",
+    tags: ["AI Engineering", "Vector Search", "RAG", "Retrieval", "Scaling"],
+    accent: "green",
+  },
+  {
     slug: "cap-and-pacelc-in-practice",
     title: "CAP and PACELC in practice",
     summary:
