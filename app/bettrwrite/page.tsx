@@ -170,6 +170,11 @@ hotkey = "ctrl+alt+g"`}</code></pre>
         <section id="install" className={`${styles.inner} ${styles.install}`}>
           <h2 className={styles.h2}>Install it once. Use it everywhere.</h2>
           <p className={styles.sub}>Setup asks for your AI provider and key, then starts bettrWrite now and at every login.</p>
+          {deb ? (
+            <div className={styles.buttons}>
+              <a href={deb.url} className={styles.primary}>Download the .deb</a>
+            </div>
+          ) : null}
           <Install ways={ways} />
           <p className={styles.fine}>
             On Wayland, <a href={`${REPO}#wayland`}>add the hotkeys in your desktop&apos;s settings</a>.
