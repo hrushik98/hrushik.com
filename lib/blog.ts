@@ -21,6 +21,16 @@ const CONTENT_DIR = join(process.cwd(), "content", "blog")
 // Newest first.
 const posts: BlogMeta[] = [
   {
+    slug: "raft-consensus-explained",
+    title: "Raft consensus explained",
+    summary:
+      "Raft lets a small group of servers agree on an ordered log even when some crash or get partitioned, which turns a deterministic state machine into a reliable replicated service. This walks terms and roles, leader election and randomized timeouts, log replication and the consistency check, the subtle commit rule, why committed entries survive, membership changes, snapshots, linearizable reads, and the systems built on it.",
+    date: "2026-12-26",
+    displayDate: "Dec 26, 2026",
+    tags: ["System Design", "Distributed Systems", "Consensus", "Raft"],
+    accent: "purple",
+  },
+  {
     slug: "vector-index-internals-hnsw-ivf-pq",
     title: "Inside vector indexes: HNSW, IVF, and product quantization",
     summary:
