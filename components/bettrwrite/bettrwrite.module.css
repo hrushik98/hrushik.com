@@ -239,18 +239,80 @@
   .artClip, .artKeys, .artList { margin-top: 0; }
 }
 @media (max-width: 620px) {
-  .page { font-size: 17px; }
+  .page { font-size: 16px; }
   .home, .undoKeys, .rowKeys { display: none; }
-  .nav { grid-template-columns: 1fr auto; }
-  .brand { font-size: 21px; }
+
+  .nav { grid-template-columns: 1fr auto; padding-block: 10px; }
+  .brand { font-size: 20px; }
+  .pill { padding: 0; border-radius: 9px; background: none; box-shadow: none; }
   .pill a:not(.pillButton) { display: none; }
-  .noteBar button { padding: 9px 14px 7px; }
-  .terminal pre { font-size: 14px; }
-  .tabs button { padding-inline: 10px; }
+  .pill .pillButton { position: relative; padding: 9px 14px 7px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 500; }
+  .pill .pillButton::after { content: ""; position: absolute; inset: -7px; }
+
+  .h1 { font-size: clamp(34px, 10.2vw, 44px); font-weight: 550; }
+  .h2 { font-size: 30px; font-weight: 550; line-height: 1.1; }
+  .lead, .sub { margin-top: 14px; font-size: 16px; }
+  .fine, .capsHint, .status { font-size: 14px; }
+  .buttons { gap: 8px; margin-top: 22px; }
+  .buttons a { padding: 13px 15px 10px; border-radius: 10px; font-size: 16px; font-weight: 500; }
+  .facts { gap: 2px 14px; margin-top: 18px; font-size: 13px; }
   .facts li + li::before { display: none; }
-  .artClip { font-size: 18px; }
-  .legal a, .legal span { padding: 8px 0; }
-  .artKeys { font-size: 34px; }
+  .page .cap { width: clamp(80px, 23vw, 100px); }
+  .page .play { bottom: 8px; padding: 11px 15px 9px 12px; border-radius: 11px; font-size: 15px; font-weight: 500; }
+
+  .inner { padding-top: 68px; }
+  .revealSection { padding-block: 84px; }
+  .reveal { font-size: 25px; font-weight: 450; line-height: 1.34; }
+  .dark { padding-bottom: 60px; }
+
+  .demo, .bento, .columns { gap: 10px; margin-top: 28px; }
+  .note, .menu { border-radius: 14px; }
+  .noteBar { min-height: 50px; padding: 6px 8px 6px 16px; font-size: 14px; }
+  .noteBar button { padding: 9px 14px 7px; }
+  .noteText { min-height: 205px; padding: 16px; font-size: 17px; }
+  .status { padding: 0 16px 14px; }
+  .query { min-height: 50px; padding-inline: 16px; font-size: 17px; }
+  .query i { height: 21px; }
+  .menu ul { padding: 6px; }
+  .menu li button { gap: 10px; min-height: 46px; padding: 9px 10px 6px; border-radius: 9px; font-size: 16px; }
+  .number { font-size: 14px; }
+
+  .bento article, .columns > div { padding: 20px 18px; border-radius: 16px; }
+  .bento h3, .columns h3 { font-size: 20px; font-weight: 550; }
+  .bento p { margin-top: 6px; }
+  .artClip { gap: 8px; padding-top: 18px; font-size: 15px; }
+  .artClip span { padding: 10px 14px 7px; border-radius: 11px; }
+  .artKeys { padding-top: 18px; font-size: 26px; }
+  .artList { gap: 6px; padding-top: 18px; font-size: 14px; }
+  .artList li { padding: 7px 11px 5px; border-radius: 8px; font-weight: 500; }
+  .artCode { padding: 14px 16px; border-radius: 11px; font-size: 13px; }
+  .bento p + .artCode { margin-top: 18px; }
+  .columns ol { margin-top: 12px; }
+  .columns li { padding-block: 3px; }
+  .new ol { font-size: 20px; font-weight: 550; }
+  .new li { padding-block: 5px; }
+  .new p { padding-top: 14px; }
+
+  .terminal { margin-top: 24px; border-radius: 14px; }
+  .terminalBar { gap: 6px; padding: 7px; }
+  .tabs { gap: 2px; }
+  .terminalBar button { padding: 11px 8px 8px; font-size: 14px; }
+  .terminalBar .copy { min-width: 62px; font-weight: 500; }
+  .terminal pre { padding: 16px; font-size: 13px; }
+  .terminal p { padding: 0 16px 14px; font-size: 14px; }
+
+  .faq { gap: 22px; }
+  .faq details, .faq summary { border-radius: 12px; }
+  .faq details + details { margin-top: 6px; }
+  .faq summary { padding: 14px 16px 11px; font-size: 16px; }
+  .faq summary i { width: 14px; height: 14px; }
+  .faq summary i::before, .faq summary i::after { inset: 6px 0; }
+  .faq details p { padding: 0 36px 14px 16px; font-size: 15px; }
+
+  .footer { margin-top: 72px; padding: 52px 16px 18px; border-radius: 20px; }
+  .sigNote { margin-top: 16px; font-size: 15px; }
+  .legal { margin-top: 48px; font-size: 14px; }
+  .legal a, .legal span { padding: 10px 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .page *, .page *::before, .page *::after { animation: none !important; transition: none !important; }
