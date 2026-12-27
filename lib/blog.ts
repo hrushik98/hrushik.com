@@ -21,6 +21,16 @@ const CONTENT_DIR = join(process.cwd(), "content", "blog")
 // Newest first.
 const posts: BlogMeta[] = [
   {
+    slug: "chunking-strategies-for-retrieval",
+    title: "Chunking strategies for retrieval that actually work",
+    summary:
+      "Chunking decides what unit of text your retrieval system can find, and no embedding model or reranker fully rescues a bad split. This compares fixed-size, recursive, structure-aware, semantic, and parent-child chunking, covers overlap, contextual prefixes, and metadata, and shows how to measure chunking with span-labeled retrieval evals so you can compare strategies on recall and context cost.",
+    date: "2026-12-27",
+    displayDate: "Dec 27, 2026",
+    tags: ["AI Engineering", "RAG", "Retrieval", "Chunking", "Evaluation"],
+    accent: "orange",
+  },
+  {
     slug: "raft-consensus-explained",
     title: "Raft consensus explained",
     summary:
