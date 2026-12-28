@@ -21,6 +21,16 @@ const CONTENT_DIR = join(process.cwd(), "content", "blog")
 // Newest first.
 const posts: BlogMeta[] = [
   {
+    slug: "distributed-transactions-2pc-vs-sagas",
+    title: "Distributed transactions: 2PC vs sagas",
+    summary:
+      "When one operation changes data in several databases or services, the network will happily give you half of it. This walks two-phase commit and why a coordinator failure leaves participants blocked holding locks, then sagas with compensating transactions, pivot steps, and the isolation problem, orchestration vs choreography, and the rules that make sagas survive retries: idempotent steps, outboxes, and persisted state.",
+    date: "2026-12-28",
+    displayDate: "Dec 28, 2026",
+    tags: ["System Design", "Distributed Systems", "Microservices", "Transactions"],
+    accent: "blue",
+  },
+  {
     slug: "chunking-strategies-for-retrieval",
     title: "Chunking strategies for retrieval that actually work",
     summary:
