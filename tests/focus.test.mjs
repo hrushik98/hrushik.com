@@ -2,7 +2,7 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 import { audioRange } from "../lib/focus/range.ts"
-import { advance, displayTime, idle, toggle } from "../lib/focus/timer.ts"
+import { advance, displayTime, idle, modes, parsePreferences, presets, shouldAutoStart, toggle } from "../lib/focus/timer.ts"
 
 test("pause and resume use absolute time, including across missed ticks", () => {
   const running = toggle(idle(), 1_000)
@@ -47,4 +47,19 @@ test("unsatisfiable, multipart and malformed ranges fail closed", () => {
   for (const header of ["bytes=100-", "bytes=-0", "bytes=60-5", "bytes=-", "bytes=0-1,2-3", "abc"]) {
     assert.equal(audioRange(header, 100), null)
   }
+})
+
+test("auto-start is opt-in per mode and damaged preferences stay safe", () => {
+  const base = parsePreferences("bad json")
+  assert.deepEqual(base.durations, presets.Classic)
+  assert.equal(base.chime, true)
+  for (const mode of modes) assert.equal(shouldAutoStart(mode, base), false)
+  const settings = parsePreferences(JSON.stringify({
+    durations: { ...presets.Deep, Focus: -1 }, autoBreak: true, autoFocus: "true", chime: false,
+  }))
+  assert.deepEqual(settings.durations, { Focus: 25, "Short break": 10, "Long break": 20 })
+  assert.equal(settings.chime, false)
+  assert.equal(shouldAutoStart("Short break", settings), true)
+  assert.equal(shouldAutoStart("Long break", settings), true)
+  assert.equal(shouldAutoStart("Focus", settings), false)
 })

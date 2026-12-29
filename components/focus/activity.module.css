@@ -1,0 +1,333 @@
+.panel {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 13px;
+  text-align: left;
+}
+
+.panel :focus-visible {
+  outline: 2px solid var(--peach);
+  outline-offset: 2px;
+}
+
+.today {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.metrics {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sessions {
+  min-width: 0;
+  line-height: 1.1;
+}
+
+.count {
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+}
+
+.goalDenom {
+  font-size: 15px;
+  font-weight: 400;
+  color: #9eb0be;
+}
+
+.unit {
+  font-size: 12px;
+  color: #bac8d2;
+}
+
+.minutes {
+  font-size: 13px;
+  color: #bac8d2;
+  white-space: nowrap;
+}
+
+.minutes strong {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.track {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 11%);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ffa562, var(--peach));
+  transition: width 260ms ease-out, box-shadow 260ms ease-out;
+}
+
+.fill[data-complete="true"] {
+  background: linear-gradient(90deg, var(--peach), #ffd7b5);
+  box-shadow: 0 0 10px rgb(255 189 135 / 40%);
+}
+
+.note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #bac8d2;
+}
+
+.note[data-complete="true"] {
+  color: var(--peach);
+}
+
+.chartSection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 13px;
+  border-top: var(--line);
+}
+
+.chartHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.caption {
+  font-size: 12px;
+  font-weight: 500;
+  color: #bac8d2;
+}
+
+.weekTotal {
+  font-size: 12px;
+  color: #e3e7eb;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.chart {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.value {
+  min-height: 13px;
+  font-size: 10px;
+  line-height: 13px;
+  color: #9eb0be;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.col[data-today="true"] .value {
+  color: var(--peach);
+}
+
+.barSlot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 70px;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 4%);
+}
+
+.bar {
+  display: block;
+  width: 100%;
+  max-width: 24px;
+  height: 2px;
+  border-radius: 5px 5px 2px 2px;
+  background: rgb(255 189 135 / 48%);
+  transition: height 260ms ease-out, background 180ms ease-out;
+}
+
+.col[data-empty="true"] .bar {
+  border-radius: 999px;
+  background: rgb(255 255 255 / 16%);
+}
+
+.col[data-today="true"] .bar {
+  background: linear-gradient(180deg, #ffd5b2, var(--peach));
+  box-shadow: 0 0 12px rgb(255 170 102 / 26%);
+}
+
+.col[data-today="true"][data-empty="true"] .bar {
+  background: rgb(255 189 135 / 42%);
+  box-shadow: none;
+}
+
+.dayLabel {
+  position: relative;
+  padding-bottom: 5px;
+  font-size: 11px;
+  line-height: 1.1;
+  color: #9eb0be;
+  white-space: nowrap;
+}
+
+.col[data-today="true"] .dayLabel {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.col[data-today="true"] .dayLabel::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--peach);
+  transform: translateX(-50%);
+}
+
+.goalRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding-top: 13px;
+  border-top: var(--line);
+}
+
+.goalMeta {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.goalLabel {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.goalHint {
+  font-size: 11px;
+  color: #9eb0be;
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px;
+  border: var(--line);
+  border-radius: 999px;
+  background: #071622;
+}
+
+.step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 150ms, color 150ms, opacity 150ms, transform 150ms;
+}
+
+.step:hover:not(:disabled) {
+  background: rgb(255 255 255 / 14%);
+}
+
+.step:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.step:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+.goalValue {
+  min-width: 26px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@container (max-width: 280px) {
+  .chart {
+    gap: 4px;
+  }
+
+  .barSlot {
+    height: 58px;
+  }
+
+  .dayLabel {
+    font-size: 10px;
+  }
+
+  .goalHint {
+    display: none;
+  }
+
+  .step {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill,
+  .bar,
+  .step {
+    transition: none;
+  }
+}

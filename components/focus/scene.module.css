@@ -1,0 +1,26 @@
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: url("/focus/tokyo.webp") center / cover #0f2635;
+}
+.scene canvas, .scene::after, .scene div {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.scene::after {
+  content: "";
+  background:
+    linear-gradient(#030e1d4d, transparent 30%, transparent 63%, #030a14c9),
+    radial-gradient(ellipse at center, #03111f88, #010b1b0a 70%);
+}
+.scene div { background: #020815; }
+@media (max-aspect-ratio: 17/10) { .scene { background-position: 97% center; } }
+@media (max-width: 480px) {
+  .scene { background-position: 96% center; }
+  .scene::after { background: linear-gradient(#030e1d55, #04152ca6 40%, #0611207a 65%, #030a14e6); }
+}

@@ -1,11 +1,16 @@
 "use client"
 
-import { useCallback, useEffect, useRef, useState } from "react"
-import { Pause, Play, RotateCcw, SkipForward, X } from "lucide-react"
-import { advance, defaults, displayTime, idle, modes, toggle, type Durations, type Timer } from "@/lib/focus/timer"
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
+import { Pause, Play, RotateCcw, SkipForward } from "lucide-react"
+import { advance, displayTime, idle, modes, parsePreferences, shouldAutoStart, toggle, type Timer } from "@/lib/focus/timer"
+import { GlassTabs } from "./glass-tabs"
+import { Timing } from "./timing"
+import { Intention } from "./intention"
 import s from "./focus.module.css"
 
 const storageKey = "focus.timer.v1"
+
+const preferencesKey = "focus.preferences.v1"
 
 function restore() {
   try {
@@ -13,10 +18,10 @@ function restore() {
     if (saved && modes.includes(saved.mode) && [1, 2, 3, 4].includes(saved.round)
       && modes.every((m) => Number.isInteger(saved.durations[m]) && saved.durations[m] >= 1 && saved.durations[m] <= 99)
       && Number.isFinite(saved.remaining) && (saved.deadline === null || Number.isFinite(saved.deadline))) {
-      return saved.deadline !== null && saved.deadline <= Date.now() ? advance(saved) : saved
+      return saved
     }
   } catch { /* Storage may be disabled. */ }
-  return idle()
+  return null
 }
 
 function bell(context: AudioContext) {
@@ -36,20 +41,30 @@ interface Props {
   settings: boolean
   closeSettings: () => void
   onStart: () => void
+  onComplete: (minutes: number, endedAt: number) => void
+  renderSettings: (form: ReactNode) => ReactNode
 }
 
-export function Pomodoro({ settings, closeSettings, onStart }: Props) {
+export function Pomodoro({ settings, closeSettings, onStart, onComplete, renderSettings }: Props) {
   const [timer, setTimer] = useState(() => idle())
+  const [prefs, setPrefs] = useState(() => parsePreferences(null))
   const [now, setNow] = useState(0)
   const [ready, setReady] = useState(false)
   const audio = useRef<AudioContext | null>(null)
   const { deadline, mode, round, durations } = timer
   const running = deadline !== null
-  const time = displayTime(deadline === null ? timer.remaining : deadline - now)
+  const left = deadline === null ? timer.remaining : deadline - now
+  const time = displayTime(left)
+  const progress = Math.max(0, Math.min(1, 1 - left / (durations[mode] * 60_000)))
 
   useEffect(() => {
     const resume = () => {
-      setTimer(restore())
+      let raw = null
+      try { raw = localStorage.getItem(preferencesKey) } catch { /* Optional */ }
+      const preferences = parsePreferences(raw)
+      const saved = restore()
+      setPrefs(preferences)
+      setTimer(saved ?? idle("Focus", 1, preferences.durations))
       setNow(Date.now())
       setReady(true)
     }
@@ -79,8 +94,12 @@ export function Pomodoro({ settings, closeSettings, onStart }: Props) {
       setNow(current)
       if (current < deadline || finished) return
       finished = true
-      setTimer(advance)
-      if (audio.current) bell(audio.current)
+      if (mode === "Focus") onComplete(durations.Focus, deadline)
+      const next = advance(timer)
+      // After a long sleep, stop at the next interval. Do not log unattended rounds.
+      const recent = current - deadline < 10_000
+      setTimer(recent && shouldAutoStart(next.mode, prefs) ? toggle(next, current) : next)
+      if (recent && prefs.chime && audio.current) bell(audio.current)
     }
     const interval = window.setInterval(tick, 250)
     document.addEventListener("visibilitychange", tick)
@@ -88,7 +107,7 @@ export function Pomodoro({ settings, closeSettings, onStart }: Props) {
       clearInterval(interval)
       document.removeEventListener("visibilitychange", tick)
     }
-  }, [deadline])
+  }, [deadline, mode, durations, timer, onComplete, prefs])
 
   const startPause = useCallback(() => {
     const current = Date.now()
@@ -115,23 +134,20 @@ export function Pomodoro({ settings, closeSettings, onStart }: Props) {
 
   return (
     <section className={s.timer} aria-label="Pomodoro">
-      <div className={s.modes} role="group" aria-label="Timer mode">
-        {modes.map((name) => (
-          <button key={name} type="button" aria-pressed={name === mode}
-            onClick={() => { if (name !== mode) setTimer(idle(name, round, durations)) }}>
-            {name}
-          </button>
-        ))}
+      <GlassTabs label="Timer mode" items={modes} value={mode}
+        select={(name) => setTimer(idle(name, round, durations))} />
+      <div key={mode} className={s.time} role="timer" aria-label={time}>{time.slice(0, 2)}<span>:</span>{time.slice(3)}</div>
+      <div className={s.progress} data-visible={running || progress > 0} aria-hidden>
+        <i style={{ transform: `scaleX(${progress})` }} />
       </div>
-      <div className={s.time} role="timer" aria-label={time}>{time.slice(0, 2)}<span>:</span>{time.slice(3)}</div>
       <div className={s.controls}>
-        <button type="button" className={s.circle} title="Reset timer" aria-label="Reset timer"
+        <button type="button" className={s.circle} data-cue="reset" title="Reset timer" aria-label="Reset timer"
           onClick={() => setTimer(idle(mode, round, durations))}><RotateCcw size={20} /></button>
-        <button type="button" className={s.start} onClick={startPause}>
+        <button type="button" className={s.start} data-cue={running ? "pause" : "start"} onClick={startPause}>
           {running ? <Pause size={19} fill="currentColor" /> : <Play size={19} fill="currentColor" />}
           {running ? "Pause" : timer.remaining < durations[mode] * 60_000 ? "Resume" : "Start"}
         </button>
-        <button type="button" className={s.circle} title="Skip interval" aria-label="Skip interval"
+        <button type="button" className={s.circle} data-cue="slide" title="Skip interval" aria-label="Skip interval"
           onClick={() => setTimer(advance)}><SkipForward size={20} /></button>
       </div>
       <div className={s.round} role="status">
@@ -139,45 +155,15 @@ export function Pomodoro({ settings, closeSettings, onStart }: Props) {
         <span className={s.dots} aria-hidden>{[1, 2, 3, 4].map((n) => <i key={n} data-active={n <= round} />)}</span>
         Session {round} of 4
       </div>
-      {settings && <Settings durations={durations} close={closeSettings}
-        save={(updated) => {
-          if (updated[mode] !== durations[mode]) setTimer(idle(mode, round, updated))
-          else setTimer((prev) => ({ ...prev, durations: updated }))
-          closeSettings()
-        }} />}
+      <Intention />
+      {settings && renderSettings(<Timing preferences={{ ...prefs, durations }} save={(updated) => {
+        try { localStorage.setItem(preferencesKey, JSON.stringify(updated)) } catch { /* Optional */ }
+        setPrefs(updated)
+        setTimer((prev) => updated.durations[prev.mode] !== prev.durations[prev.mode]
+          ? idle(prev.mode, prev.round, updated.durations)
+          : { ...prev, durations: updated.durations })
+        closeSettings()
+      }} />)}
     </section>
-  )
-}
-
-function Settings({ durations, close, save }: { durations: Durations; close: () => void; save: (d: Durations) => void }) {
-  const dialog = useRef<HTMLDialogElement>(null)
-  const [values, setValues] = useState(durations)
-  useEffect(() => {
-    const el = dialog.current!
-    el.showModal()
-    return () => el.close()
-  }, [])
-  return (
-    <dialog className={s.dialog} ref={dialog} aria-labelledby="settings-title" onCancel={close}
-      onClick={(e) => { if (e.target === e.currentTarget) close() }}>
-      <form onSubmit={(e) => { e.preventDefault(); save(values) }}>
-        <div className={s.row}>
-          <h2 id="settings-title">Timer settings</h2>
-          <button type="button" className={s.icon} aria-label="Close settings" onClick={close}><X size={18} /></button>
-        </div>
-        <p>Changing the current duration resets its timer.</p>
-        {modes.map((name) => (
-          <label className={s.row} key={name}>
-            {name}
-            <span><input type="number" inputMode="numeric" value={values[name] || ""} min={1} max={99} required
-              onChange={(e) => setValues({ ...values, [name]: Number(e.target.value) })} /> min</span>
-          </label>
-        ))}
-        <div className={s.row}>
-          <button type="button" onClick={() => setValues(defaults)}>Use defaults</button>
-          <button className={s.save} type="submit">Save</button>
-        </div>
-      </form>
-    </dialog>
   )
 }

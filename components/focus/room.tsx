@@ -5,8 +5,12 @@ import { useRouter } from "next/navigation"
 import Link from "next/link"
 import {
   ArrowLeft, ArrowRight, Eye, EyeOff, LoaderCircle, LockKeyhole, MapPin,
-  Maximize, Minimize, Pause, Play, Settings2, Volume1, Volume2, VolumeX,
+  Maximize, Minimize, Moon, Pause, Play, Settings2, Volume1, Volume2, VolumeX,
 } from "lucide-react"
+import { recordFocus } from "@/lib/focus/activity"
+import { Scene } from "./scene"
+import { SettingsDialog, usePreferences } from "./preferences"
+import { useSound, type Cue } from "./sound"
 import { Pomodoro } from "./timer"
 import s from "./focus.module.css"
 
@@ -94,7 +98,12 @@ export function FocusRoom({ unlocked }: { unlocked: boolean }) {
   const router = useRouter()
   const track = useRef<HTMLAudioElement>(null)
   const [settings, setSettings] = useState(false)
-  const [volume, setVolume] = useState(0.45)
+  const [zen, setZen] = useState(false)
+  const preferences = usePreferences()
+  const { prefs, change, reduced, ready } = preferences
+  const { volume } = prefs
+  const setVolume = (volume: number) => change({ volume })
+  const sound = useSound(unlocked && prefs.effects, unlocked ? prefs.rain : 0)
   const [playing, setPlaying] = useState(false)
   const [message, setMessage] = useState("")
   const pausedByUser = useRef(false)
@@ -120,7 +129,7 @@ export function FocusRoom({ unlocked }: { unlocked: boolean }) {
   }, [unlocked, volume])
 
   useEffect(() => {
-    if (!unlocked) return
+    if (!unlocked || !ready) return
     play()
     // If a locked page is restored from the back/forward cache, recheck the cookie.
     const restored = (e: PageTransitionEvent) => { if (e.persisted) window.location.reload() }
@@ -131,7 +140,31 @@ export function FocusRoom({ unlocked }: { unlocked: boolean }) {
       window.removeEventListener("pageshow", restored)
       window.removeEventListener("storage", locked)
     }
-  }, [unlocked, play])
+  }, [unlocked, play, ready])
+
+  useEffect(() => {
+    if (!unlocked) return
+    function keys(event: KeyboardEvent) {
+      if (event.repeat || event.ctrlKey || event.metaKey || event.altKey ||
+        event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return
+      const key = event.key.toLowerCase()
+      if (key === "s") {
+        setSettings(!settings)
+      } else if (settings) return
+      else if (key === "z" || (zen && key === "escape")) setZen(!zen)
+      else if (key === "m") {
+        if (track.current?.paused) play()
+        else {
+          pausedByUser.current = true
+          track.current?.pause()
+        }
+      } else return
+      event.preventDefault()
+      sound("tap")
+    }
+    window.addEventListener("keydown", keys)
+    return () => window.removeEventListener("keydown", keys)
+  }, [unlocked, settings, zen, play, sound])
 
   async function lock() {
     try {
@@ -147,20 +180,31 @@ export function FocusRoom({ unlocked }: { unlocked: boolean }) {
 
   const musicLabel = playing ? "Pause music" : "Play music"
   return (
-    <main className={s.room}>
+    <main className={s.room} data-zen={zen} onClickCapture={(event) => {
+      if (!unlocked || !(event.target instanceof Element)) return
+      const button = event.target.closest("button")
+      if (!button || button.disabled || button.dataset.cue === "silent") return
+      sound((button.dataset.cue || "tap") as Cue)
+    }}>
+      <Scene rain={reduced || !ready ? "Still" : prefs.weather} dim={prefs.dim} />
       <header className={s.header}>
         <div className={s.brand}><span aria-hidden />Focus</div>
         <div className={s.tools}>
+          {unlocked && <button className={s.circle} type="button" aria-label={zen ? "Exit zen mode" : "Zen mode"}
+            aria-pressed={zen} title={zen ? "Exit zen mode (Z)" : "Zen mode (Z)"} data-zen-control
+            onClick={() => setZen(!zen)}><Moon size={18} /></button>}
           {unlocked && <button className={s.circle} type="button" aria-label="Timer settings"
             title="Timer settings" onClick={() => setSettings(true)}><Settings2 size={19} /></button>}
           <Fullscreen />
           {unlocked && <button className={s.circle} type="button" aria-label="Lock Focus"
-            title="Lock Focus" onClick={lock}><LockKeyhole size={17} /></button>}
+            title="Lock Focus" data-cue="lock" onClick={lock}><LockKeyhole size={17} /></button>}
         </div>
       </header>
 
       {unlocked
         ? <Pomodoro settings={settings} closeSettings={() => setSettings(false)}
+            renderSettings={(panel) => <SettingsDialog {...preferences} close={() => setSettings(false)}>{panel}</SettingsDialog>}
+            onComplete={recordFocus}
             onStart={() => { if (!pausedByUser.current) play() }} />
         : <Unlock success={() => router.refresh()} />}
 
@@ -176,7 +220,7 @@ export function FocusRoom({ unlocked }: { unlocked: boolean }) {
               <strong>A Quiet Rainy Night in 90s Tokyo</strong>
               <span>Kyoto Rain Lofi</span>
             </div>
-            <button type="button" className={s.icon} aria-label={musicLabel} title={musicLabel} onClick={() => {
+            <button type="button" className={s.icon} aria-label={musicLabel} data-cue={playing ? "pause" : "start"} title={musicLabel} onClick={() => {
               if (playing) {
                 pausedByUser.current = true
                 track.current?.pause()
