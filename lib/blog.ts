@@ -21,6 +21,16 @@ const CONTENT_DIR = join(process.cwd(), "content", "blog")
 // Newest first.
 const posts: BlogMeta[] = [
   {
+    slug: "rerankers-cross-encoders-vs-bi-encoders",
+    title: "Rerankers: cross-encoders vs bi-encoders",
+    summary:
+      "Good retrieval runs in two stages: a fast first stage finds candidates, and a reranker puts the best ones on top. This explains why bi-encoders are fast but lose fine distinctions, why cross-encoders are accurate but cannot precompute, where late interaction fits, how to size reranking to a latency budget, when LLM rerankers earn their cost, and how to measure the lift against first-stage recall.",
+    date: "2026-12-29",
+    displayDate: "Dec 29, 2026",
+    tags: ["AI Engineering", "RAG", "Retrieval", "Reranking", "Evaluation"],
+    accent: "yellow",
+  },
+  {
     slug: "distributed-transactions-2pc-vs-sagas",
     title: "Distributed transactions: 2PC vs sagas",
     summary:
