@@ -40,6 +40,14 @@ const nextConfig: NextConfig = {
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {
+        source: "/focus/:path*",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          { key: "Cache-Control", value: "private, no-store" },
+          { key: "X-Frame-Options", value: "DENY" },
+        ],
+      },
+      {
         // Private notes app and its API: never indexed.
         source: "/notes",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],

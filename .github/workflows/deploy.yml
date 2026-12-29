@@ -55,8 +55,8 @@ jobs:
             --project "$PROJECT_ID" --region "$REGION" \
             --allow-unauthenticated \
             --memory 512Mi --cpu 1 --min-instances 0 --max-instances 5 \
-            --update-env-vars NOTES_BUCKET=hrushik-com-notes \
-            --update-secrets NOTES_PASSWORD=notes-password:latest \
+            --update-env-vars NOTES_BUCKET=hrushik-com-notes,FOCUS_BUCKET=hrushik-com-focus \
+            --update-secrets NOTES_PASSWORD=notes-password:latest,FOCUS_PASSWORD=focus-password:latest \
             --quiet
 
       - name: Smoke test
@@ -64,5 +64,8 @@ jobs:
           URL=$(gcloud run services describe "$SERVICE" --project "$PROJECT_ID" --region "$REGION" --format 'value(status.url)')
           curl -fsS --retry 5 --retry-all-errors --retry-delay 3 -o /dev/null -w "GET $URL -> %{http_code}\n" "$URL/"
           # The notes page must come up locked (not "not set up").
-          curl -fsS --retry 5 --retry-all-errors --retry-delay 3 "$URL/notes" | grep -q "locked"
+          curl -fsS --retry 5 --retry-all-errors --retry-delay 3 "$URL/notes" | grep "locked" > /dev/null
           echo "GET $URL/notes -> locked"
+          curl -fsS --retry 5 --retry-all-errors --retry-delay 3 "$URL/focus" | grep 'type="password"' > /dev/null
+          test "$(curl -sS -o /dev/null -w '%{http_code}' "$URL/focus/audio")" = 401
+          echo "Focus page and audio locked"

@@ -1,0 +1,216 @@
+.room {
+  --ink: #fffaf1;
+  --peach: #ffbd87;
+  --line: 1px solid rgb(255 255 255 / 19%);
+  --glass: rgb(11 27 41 / 55%);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100svh;
+  min-height: 100dvh;
+  padding: clamp(20px, 3vw, 44px);
+  color: var(--ink);
+  background:
+    linear-gradient(#030e1d4d, transparent 30%, transparent 63%, #030a14c9),
+    radial-gradient(ellipse at center, #03111f88, #010b1b0a 70%),
+    url("/focus/tokyo.webp") center / cover #0f2635;
+  color-scheme: dark;
+  isolation: isolate;
+}
+
+.room button, .volume input { cursor: pointer; touch-action: manipulation; }
+.room button { transition: background 160ms, color 160ms, transform 160ms; }
+.room button:active { transform: scale(.96); }
+.room :focus-visible { outline: 2px solid var(--peach); outline-offset: 5px; }
+.room svg { flex-shrink: 0; stroke-width: 1.8; }
+
+.header, .footer, .row, .brand, .tools, .home, .location, .player, .volume, .controls, .round, .dots, .field, .modes {
+  display: flex;
+  align-items: center;
+}
+
+.header, .footer, .row { justify-content: space-between; }
+.header, .footer { min-height: 50px; }
+.brand { gap: 11px; font: 32px/1 Georgia, serif; letter-spacing: -.05em; }
+.brand span {
+  width: 31px;
+  aspect-ratio: 1;
+  background: linear-gradient(#ffdfaa, #ff955f);
+  border-radius: 100%;
+  mask-image: linear-gradient(black 47%, transparent 47% 53%, black 53% 65%, transparent 65% 72%, black 72% 81%, transparent 81% 89%, black 89%);
+}
+.tools { gap: 10px; }
+.circle, .icon, .go, .start, .save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+}
+.circle, .modes, .field {
+  border: var(--line);
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 4px 16px #050e1917;
+}
+.go, .start, .save {
+  color: #281911;
+  background: var(--peach);
+  font-weight: 600;
+}
+.icon { width: 38px; height: 38px; }
+.icon:hover, .circle:hover { background: rgb(255 255 255 / 18%); }
+.go:hover, .start:hover, .save:hover { background: #ffd0a8; }
+.home, .location { gap: 8px; font-size: 13px; color: #efece4df; text-shadow: 0 1px 5px #000; }
+.home:hover { color: white; }
+.location span { font-variant-numeric: tabular-nums; border-left: var(--line); padding-left: 12px; margin-left: 4px; }
+
+.timer, .unlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  place-self: center;
+  padding-block: 40px;
+  text-align: center;
+  animation: enter .55s ease-out;
+}
+.unlock { width: min(100%, 354px); }
+.unlock > svg { color: var(--peach); }
+.unlock h1 { margin: 22px 0 10px; font: clamp(44px, 7vw, 55px)/1 Georgia, serif; letter-spacing: -.055em; }
+.unlock p { font-size: 14px; color: #e0e7ea; }
+.field { margin-top: 30px; padding: 6px 6px 6px 22px; gap: 5px; border-radius: 36px; width: 100%; }
+.field:focus-within { border-color: var(--peach); }
+.field input { min-width: 0; flex: 1; outline: none; font-size: 16px; }
+.field input::placeholder { color: #cad1d7bd; }
+.field .icon { color: #ccd5d9; }
+.unlock > span { margin-top: 12px; min-height: 21px; color: #ffd2b0; font-size: 14px; }
+.loading { animation: spin .8s linear infinite; }
+
+.modes { border-radius: 40px; padding: 5px; gap: 2px; }
+.modes button {
+  padding: 11px 22px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.25;
+  border-radius: 28px;
+  white-space: nowrap;
+  color: #e3e7eb;
+}
+.modes button:hover { background: #ffffff14; }
+.modes button[aria-pressed=true] { color: #152435; background: var(--ink); }
+.time {
+  font-size: clamp(88px, min(26vw, 22vh), 176px);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.065em;
+  padding-right: .065em;
+  line-height: 1.14;
+  margin-block: 20px 28px;
+  text-shadow: 0 5px 32px #0510204d;
+}
+.time span { display: inline-block; transform: translateY(-.095em); margin-inline: .035em; }
+.controls { gap: 18px; }
+.controls .circle { width: 50px; height: 50px; }
+.start { gap: 11px; width: 164px; height: 58px; font-size: 18px; letter-spacing: -.025em; }
+.round { gap: 12px; margin-top: 30px; font-size: 13px; font-weight: 500; color: #e7e9e8; text-shadow: 0 1px 6px black; }
+.dots { gap: 6px; }
+.dots i { width: 7px; height: 7px; border-radius: 50%; background: #ffffff4a; }
+.dots i[data-active=true] { background: var(--peach); box-shadow: 0 0 8px #ffaa6660; }
+
+.player { position: relative; text-shadow: 0 1px 5px #000; gap: 8px; }
+.record {
+  flex: none;
+  width: 46px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #ffffff40;
+  background:
+    radial-gradient(#1b2027 5%, var(--peach) 6% 24%, #191c24 25% 30%, transparent 31%),
+    conic-gradient(transparent, #ecf6ff5c 10%, transparent 20% 50%, #ecf6ff5c 60%, transparent 70%),
+    repeating-radial-gradient(#161822 0 1px, #323943 1px 2px);
+  animation: spin 6s linear infinite paused;
+}
+.record[data-playing=true] { animation-play-state: running; }
+.track { display: grid; gap: 2px; margin: 0 10px 0 5px; }
+.track strong { font-weight: 500; font-size: 14px; letter-spacing: -.02em; }
+.track span { font-size: 12px; color: #cfdae1; }
+.volume { gap: 3px; }
+.volume::before { content: ""; height: 18px; border-left: var(--line); margin-right: 4px; }
+.volume input {
+  width: 90px;
+  height: 36px;
+  appearance: none;
+  background: linear-gradient(var(--ink) 0 0) left center no-repeat, linear-gradient(#ffffff59 0 0) left center no-repeat;
+}
+.volume input::-webkit-slider-thumb { appearance: none; background: var(--ink); width: 11px; height: 11px; border-radius: 50%; }
+.volume input::-moz-range-thumb { background: var(--ink); width: 11px; height: 11px; border-radius: 50%; border: none; }
+.message { position: absolute; left: 0; bottom: calc(100% + 12px); color: #ffdebd; font-size: 13px; }
+
+.dialog {
+  width: min(370px, 92vw);
+  background: #112533;
+  color: var(--ink);
+  border: var(--line);
+  margin: auto;
+  border-radius: 24px;
+}
+.dialog::backdrop { background: #020c1899; backdrop-filter: blur(8px); }
+.dialog form { padding: 22px 26px 26px; font-size: 14px; text-align: left; }
+.dialog h2 { font: 26px/1.25 Georgia, serif; letter-spacing: -.04em; }
+.dialog p { color: #bac8d2; font-size: 13px; margin: 6px 0 22px; }
+.dialog label { min-height: 56px; border-top: var(--line); }
+.dialog input { text-align: center; width: 62px; padding: 4px 0; margin-right: 4px; background: #071622; border: var(--line); border-radius: 8px; font-size: 16px; }
+.dialog .row:last-child { margin-top: 22px; }
+.save { width: 96px; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes enter { from { opacity: 0; transform: translateY(6px); } }
+
+@media (max-aspect-ratio: 17/10) {
+  .room { background-position: 97% center; }
+}
+@media (max-width: 740px) {
+  .room { grid-template-columns: minmax(0, 1fr); padding: 18px; }
+  .brand { font-size: 27px; gap: 8px; }
+  .brand span { width: 26px; }
+  .tools { gap: 7px; }
+  .tools .circle { width: 38px; height: 38px; }
+  .modes button { padding: 11px clamp(9px, 3.5vw, 18px); font-size: 13px; }
+  .time { margin-block: 28px; }
+  .controls { gap: 14px; }
+  .controls .circle { width: 45px; height: 45px; }
+  .start { width: 138px; height: 52px; font-size: 17px; }
+  .player { width: 100%; gap: 4px; }
+  .player + .location { display: none; }
+  .record { width: 38px; }
+  .track { margin: 0 auto 0 6px; min-width: 0; }
+  .track strong { font-size: 13px; line-height: 1.25; }
+  .volume::before { display: none; }
+  .volume input { width: 60px; }
+  .home, .location { font-size: 12px; gap: 5px; }
+}
+@media (max-width: 480px) {
+  .room {
+    background-image:
+      linear-gradient(#030e1d55, #04152cb0 40%, #06112080 65%, #030a14e6),
+      url("/focus/tokyo.webp");
+    background-position: 96% center;
+  }
+  .volume input { display: none; }
+}
+@media (max-width: 350px) {
+  .modes button { padding-inline: 8px; }
+  .location span { display: none; }
+}
+@media (max-height: 595px) {
+  .room { padding-block: 10px; }
+  .timer, .unlock { padding-block: 12px; }
+  .time { font-size: min(20vh, 95px); margin-block: 8px; }
+  .round { margin-top: 12px; }
+  .start { height: 44px; }
+  .controls .circle { width: 40px; height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .room *, .room button { animation: none; transition: none; }
+}
