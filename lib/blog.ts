@@ -21,6 +21,16 @@ const CONTENT_DIR = join(process.cwd(), "content", "blog")
 // Newest first.
 const posts: BlogMeta[] = [
   {
+    slug: "idempotency-keys-and-exactly-once",
+    title: "Idempotency keys and the exactly-once myth",
+    summary:
+      "A sender can never tell a failed request from a successful one whose reply got lost, so every system picks between losing messages and duplicating them. This explains at-most-once vs at-least-once, why exactly-once is really effectively-once within a boundary, how to design idempotency keys with fingerprints and stored responses, where the dedupe store should live, and how to build consumers and APIs that are safe to retry.",
+    date: "2026-12-30",
+    displayDate: "Dec 30, 2026",
+    tags: ["System Design", "APIs", "Distributed Systems", "Reliability"],
+    accent: "pink",
+  },
+  {
     slug: "rerankers-cross-encoders-vs-bi-encoders",
     title: "Rerankers: cross-encoders vs bi-encoders",
     summary:
