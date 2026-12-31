@@ -21,6 +21,16 @@ const CONTENT_DIR = join(process.cwd(), "content", "blog")
 // Newest first.
 const posts: BlogMeta[] = [
   {
+    slug: "prompt-caching-design",
+    title: "Prompt caching: designing prompts for cache hits",
+    summary:
+      "Prompt caching reuses the work a model already did on a matching prefix, so prompt layout decides your cost and latency. This covers how prefix caching works on the KV cache, the common things that silently invalidate it, how to order static versus dynamic content, back-of-the-envelope cost math with write premiums and TTLs, and the patterns that keep multi-turn chats and agent loops warm.",
+    date: "2026-12-31",
+    displayDate: "Dec 31, 2026",
+    tags: ["LLM", "AI Engineering", "Prompt Caching", "Performance", "Cost Optimization"],
+    accent: "green",
+  },
+  {
     slug: "idempotency-keys-and-exactly-once",
     title: "Idempotency keys and the exactly-once myth",
     summary:
