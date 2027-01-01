@@ -25,6 +25,10 @@ export default function Home() {
         <Link href="/keep-going" className="transition-colors hover:text-neutral-700">
           keep going
         </Link>
+        {" · "}
+        <Link href="/halftones" className="transition-colors hover:text-neutral-700">
+          halftones
+        </Link>
       </footer>
     </main>
   )
